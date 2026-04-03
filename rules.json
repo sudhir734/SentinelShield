@@ -1,0 +1,275 @@
+{
+  "signatures": [
+    {
+      "id": "SQLI_01",
+      "name": "SQL Injection - Classic",
+      "description": "Detects SQL keywords and tautology patterns",
+      "pattern": "(\\b(OR|AND)\\b\\s*\\d+\\s*=\\s*\\d+|'\\s*(OR|AND)\\s*'|--\\s*$|;\\s*--|\\b(UNION\\s+(ALL\\s+)?SELECT|SELECT\\s+.*\\bFROM|INSERT\\s+INTO|UPDATE\\s+.*\\bSET|DELETE\\s+FROM|DROP\\s+(TABLE|DATABASE))\\b)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SQLI_02",
+      "name": "SQL Injection - Special Characters",
+      "description": "Detects SQL special characters used in injection",
+      "pattern": "('\"|;|\\[\\]|\\{\\}|\\b(CHAR|CHR|CONCAT|SUBSTRING|ASCII|HEX)\\s*\\()",
+      "severity": "HIGH"
+    },
+    {
+      "id": "SQLI_03",
+      "name": "SQL Injection - Time-based",
+      "description": "Detects time-based SQL injection patterns",
+      "pattern": "(SLEEP\\s*\\(|BENCHMARK\\s*\\(|WAITFOR\\s+DELAY|PG_SLEEP)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SQLI_04",
+      "name": "SQL Injection - Boolean-based",
+      "description": "Detects boolean-based blind SQL injection",
+      "pattern": "(\\b(OR|AND)\\b\\s+(TRUE|FALSE)\\b|\\b(OR|AND)\\b\\s+'[^']*'\\s*=\\s*'[^']*')",
+      "severity": "HIGH"
+    },
+    {
+      "id": "NOSQL_01",
+      "name": "NoSQL Injection",
+      "description": "Detects MongoDB/NoSQL injection patterns",
+      "pattern": "(\\$where|\\$gt|\\$lt|\\$gte|\\$lte|\\$ne|\\$nin|\\$or|\\$and|\\$regex|\\$expr|\\$jsonSchema)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "NOSQL_02",
+      "name": "NoSQL Injection - JavaScript",
+      "description": "Detects NoSQL JavaScript injection",
+      "pattern": "(function\\s*\\(|new\\s+Function|eval\\s*\\(|this\\.)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "XSS_01",
+      "name": "Cross-Site Scripting (XSS)",
+      "description": "Detects script tags and event handlers",
+      "pattern": "(<script[^>]*>|</script>|javascript:|data:text/html|vbscript:|on(load|error|click|mouse|focus|blur|change|submit|keydown|keyup|keypress|mouseover|mouseout|drag|drop)\\s*=)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "XSS_02",
+      "name": "XSS - HTML Injection",
+      "description": "Detects dangerous HTML tags",
+      "pattern": "(<iframe[^>]*>|<object[^>]*>|<embed[^>]*>|<svg[^>]*>|<math[^>]*>|<form[^>]*>|<input[^>]*type=\"hidden\")",
+      "severity": "HIGH"
+    },
+    {
+      "id": "XSS_03",
+      "name": "XSS - Encoded Payloads",
+      "description": "Detects encoded XSS patterns",
+      "pattern": "(&#x[0-9a-fA-F]+;|&# [0-9]+;|%3Cscript|%3C/script%3E|%3Cimg|%3Csvg|%253Cscript)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "XSS_04",
+      "name": "XSS - DOM-based",
+      "description": "Detects DOM-based XSS patterns",
+      "pattern": "(document\\.(write|cookie|location|URL)|window\\.(location|name)|eval\\(|setTimeout\\s*\\(|setInterval\\s*\\(|innerHTML|outerHTML)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "LFI_01",
+      "name": "Local File Inclusion (LFI)",
+      "description": "Detects directory traversal patterns",
+      "pattern": "(\\.\\.[\\/\\\\]|%2e%2e[\\/]|%252e%252e|\\.\\.%00|\\.\\.%\\x00)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "LFI_02",
+      "name": "LFI - Sensitive File Access",
+      "description": "Detects attempts to access sensitive system files",
+      "pattern": "(\\/etc\\/passwd|\\/etc\\/shadow|\\/proc\\/self|boot\\.ini|win\\.ini|system32|windows\\\\system32|\\.htaccess|\\.htpasswd|web\\.config|\\.env|\\.git|\\.svn|id_rsa|id_dsa|authorized_keys)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "RFI_01",
+      "name": "Remote File Inclusion (RFI)",
+      "description": "Detects remote URL inclusion attempts",
+      "pattern": "(https?:\\/\\/[\\w\\-\\.]+\\.(php|asp|aspx|jsp|txt|inc)|ftp:\\/\\/.*\\.(php|txt)|php:\\/\\/(input|data))",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CMD_01",
+      "name": "Command Injection",
+      "description": "Detects shell command operators",
+      "pattern": "(;|\\|\\||&&|`|\\$\\(|<|>|\\d+>\\d+|\\d+>>\\d+|\\b(cmd|powershell|bash|sh|zsh|csh|ksh)\\b)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "CMD_02",
+      "name": "Command Injection - Dangerous Binaries",
+      "description": "Detects common reconnaissance and system commands",
+      "pattern": "\\b(cat|ls|pwd|whoami|hostname|uname|id|nslookup|dig|curl|wget|nc|netcat|nmap|chmod|chown|rm|mv|cp|kill|ps|top|find|grep|awk|sed|head|tail|echo|printf)\\b",
+      "severity": "HIGH"
+    },
+    {
+      "id": "CMD_03",
+      "name": "Command Injection - Encoding Bypass",
+      "description": "Detects encoded command injection attempts",
+      "pattern": "(%7C|%26%26|%3B|%60|%24\\(|%0a|%0d|\\\\x[0-9a-fA-F]{2})",
+      "severity": "HIGH"
+    },
+    {
+      "id": "SSRF_01",
+      "name": "Server-Side Request Forgery (SSRF)",
+      "description": "Detects internal/private IP addresses and localhost",
+      "pattern": "(127\\.0\\.0\\.1|localhost|0\\.0\\.0\\.0|10\\.\\d+\\.\\d+\\.\\d+|172\\.(1[6-9]|2[0-9]|3[01])\\.\\d+\\.\\d+|192\\.168\\.\\d+\\.\\d+|\\[::1\\]|\\[::ffff:)|\\[0:0:0:0:0:0:0:1\\]",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SSRF_02",
+      "name": "SSRF - Cloud Metadata",
+      "description": "Detects cloud metadata and internal service endpoints",
+      "pattern": "(169\\.254\\.169\\.254|metadata\\.google|metadata\\.azure|metadata\\.oraclecloud|http:\\/\\/instance|http:\\/\\/169|100\\.100\\.100\\.200)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SSRF_03",
+      "name": "SSRF - Protocol Handlers",
+      "description": "Detects dangerous URL protocol handlers",
+      "pattern": "(file://|gopher://|dict://|sftp://|tftp://|ldap://|ldaps://)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "XXE_01",
+      "name": "XML External Entity (XXE)",
+      "description": "Detects XML entity declarations",
+      "pattern": "(<!ENTITY|<!\\[CDATA\\[|SYSTEM\\s+\"|PUBLIC\\s+\"|file:\\/\\/|php:\\/\\/input|expect:\\/\\/|data:\\/\\/)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "XXE_02",
+      "name": "XXE - Parameter Entities",
+      "description": "Detects XXE parameter entity attacks",
+      "pattern": "(<!\\s*%\\s*|%\\s*[a-zA-Z0-9]+\\s*;|<!\\s*DOCTYPE[^>]*\\[)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PATH_01",
+      "name": "Path Traversal",
+      "description": "Detects encoded and Unicode traversal patterns",
+      "pattern": "(%252e%252e%252f|%c0%ae%c0%ae|%25c0%25ae|%2e%2e%5c|%2e%2e/|%c0%ae|%c1%9c|\\.%.\\/|\\.\\./\\.\\./)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "SSTI_01",
+      "name": "Server-Side Template Injection",
+      "description": "Detects template injection patterns",
+      "pattern": "(\\{\\{.*\\}\\}|\\{\\%.*\\%\\}|\\$\\{.*\\}|#\\{.*\\}|@\\{.*\\}|\\{\\{.*\\}\\}|\\*\\{.*\\}|\\{#.*#\\}|\\{\\{__|__\\}\\})",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "SSTI_02",
+      "name": "SSTI - Template Engines",
+      "description": "Detects template engine-specific patterns",
+      "pattern": "(\\b(template|render|twig|jinja|velocity|freemarker|thymeleaf|mustache|handlebars|ejs|pug|jade)\\b)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "LDAP_01",
+      "name": "LDAP Injection",
+      "description": "Detects LDAP injection patterns",
+      "pattern": "(\\(\\|\\(cn=|\\(\\&\\(cn=|\\*\\)\\(|\\)\\(|\\(\\|\\(|=\\*|\\(cn=\\*|\\(uid=\\*|\\(mail=\\*|\\(objectclass=\\*)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "PROT_01",
+      "name": "Prototype Pollution",
+      "description": "Detects prototype pollution attempts",
+      "pattern": "(__proto__|constructor\\.prototype|prototype\\[|Object\\.prototype|Object\\.assign)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "OPENREDIRECT_01",
+      "name": "Open Redirect",
+      "description": "Detects open redirect patterns",
+      "pattern": "(redirect=|url=|next=|return=|goto=|target=|dest=|destination=|redir=|redirect_uri=|continue=)",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "CRLF_01",
+      "name": "CRLF Injection",
+      "description": "Detects CRLF/Header injection patterns",
+      "pattern": "(%0d%0a|\\\\r\\\\n|\\r\\n|%0d|%0a|\\\\n|\\\\r)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "DESER_01",
+      "name": "Insecure Deserialization",
+      "description": "Detects serialized object patterns",
+      "pattern": "(O:\\d+:\"|a:\\d+:{|s:\\d+:\"|b:\\d+;|i:\\d+;|r:\\d+;|serialized|unserialize|ObjectInputStream|readObject|pickle\\.loads|yaml\\.load)",
+      "severity": "CRITICAL"
+    },
+    {
+      "id": "JWT_01",
+      "name": "JWT Attack",
+      "description": "Detects JWT manipulation patterns",
+      "pattern": "(eyJ[A-Za-z0-9_-]*\\.eyJ[A-Za-z0-9_-]*\\.[A-Za-z0-9_-]*|alg[\"']?\\s*:\\s*[\"']?none|jwt\\.decode|jwt\\.verify|RS256|HS256)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "GRAPHQL_01",
+      "name": "GraphQL Introspection",
+      "description": "Detects GraphQL introspection queries",
+      "pattern": "(__schema|__type|__typename|IntrospectionQuery|graphql\\s*\\{|query\\s+Introspection)",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "GRAPHQL_02",
+      "name": "GraphQL Injection",
+      "description": "Detects GraphQL injection patterns",
+      "pattern": "(\\{\\s*allUsers|\\{\\s*user\\s*\\(|\\{\\s*__\\w+|fragment\\s+\\w+\\s+on)",
+      "severity": "HIGH"
+    },
+    {
+      "id": "API_01",
+      "name": "API Key Exposure",
+      "description": "Detects potential API key patterns",
+      "pattern": "(api[_-]?key|apikey|secret[_-]?key|access[_-]?token|bearer|auth[_-]?token)\\s*[=:]\\s*[\"']?[a-zA-Z0-9]{20,}",
+      "severity": "HIGH"
+    },
+    {
+      "id": "API_02",
+      "name": "Mass Assignment",
+      "description": "Detects mass assignment attempts",
+      "pattern": "(_id|isAdmin|is_admin|admin|role|permissions|isSuperuser|is_superuser|__v|createdAt|updatedAt|password|passwordHash)",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII_01",
+      "name": "PII - Mobile Number (India)",
+      "description": "Detects Indian mobile numbers",
+      "pattern": "\\b[6-9]\\d{9}\\b",
+      "severity": "MEDIUM"
+    },
+    {
+      "id": "PII_02",
+      "name": "PII - Credit Card",
+      "description": "Detects credit card number patterns",
+      "pattern": "\\b(\\d{4}[ -]?){3}\\d{4}\\b|\\b\\d{13,16}\\b",
+      "severity": "HIGH"
+    },
+    {
+      "id": "PII_03",
+      "name": "PII - Email Address",
+      "description": "Detects email patterns in suspicious contexts",
+      "pattern": "\\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Z|a-z]{2,}\\b",
+      "severity": "LOW"
+    },
+    {
+      "id": "PII_04",
+      "name": "PII - SSN/SIN",
+      "description": "Detects Social Security patterns",
+      "pattern": "\\b\\d{3}[ -]?\\d{2}[ -]?\\d{4}\\b|\\b\\d{3}[ -]?\\d{3}[ -]?\\d{3}\\b",
+      "severity": "HIGH"
+    }
+  ],
+  "rateLimit": {
+    "windowMs": 60000,
+    "maxRequests": 100,
+    "blockDurationMs": 300000
+  }
+}

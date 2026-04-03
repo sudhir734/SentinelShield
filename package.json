@@ -1,0 +1,32 @@
+{
+  "name": "sentinelshield",
+  "version": "1.0.0",
+  "description": "Web Application Security Firewall - Protects against SQLi, XSS, LFI, RFI, CMD Injection, SSRF, XXE, and more",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "jest --coverage"
+  },
+  "keywords": ["security", "firewall", "waf", "xss", "sql-injection", "cybersecurity"],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "body-parser": "^2.2.2",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "supertest": "^7.0.0"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": ["**/tests/**/*.test.js"],
+    "collectCoverageFrom": ["middleware/**/*.js", "server.js", "index.js"],
+    "coverageDirectory": "coverage",
+    "verbose": true
+  }
+}

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SentinelShield | Advanced Intrusion Detection</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="logo">
+                <div class="logo-shield">🛡️</div>
+                <h1>Sentinel<span>Shield</span></h1>
+            </div>
+            
+            <nav>
+                <div class="nav-section">MAIN</div>
+                <button class="nav-item active" data-tab="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-item" data-tab="simulator">
+                    <span class="icon">⚡</span> Simulator
+                </button>
+                <div class="nav-section">SECURITY</div>
+                <button class="nav-item" data-tab="rules">
+                    <span class="icon">📜</span> Active Rules
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online">
+                        <span class="dot"></span>
+                        <div class="status-info">
+                            <span class="status-label">WAF STATUS</span>
+                            <span class="status-value">Monitoring Active</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-nav">
+                <div class="page-title">
+                    <h2>Real-Time Defense Dashboard</h2>
+                    <p>Monitoring global traffic & anomaly patterns</p>
+                </div>
+                <div class="top-actions">
+                    <div class="search-box">
+                        <input type="text" placeholder="Filter alerts by IP, type...">
+                    </div>
+                    <div class="admin-profile">
+                        <div class="admin-info">
+                            <span class="name">SOC_ADMIN</span>
+                            <span class="role">Root Operator</span>
+                        </div>
+                        <div class="avatar">SA</div>
+                    </div>
+                </div>
+            </header>
+
+            <div class="content-viewport">
+                <!-- Dashboard Tab -->
+                <section id="dashboard" class="tab-content active">
+                    <div class="stats-overview">
+                        <div class="stat-card">
+                            <div class="stat-label">TOTAL REQUESTS</div>
+                            <div class="stat-value" id="total-requests">0</div>
+                            <div class="stat-chart"><div class="bar" style="width: 40%"></div></div>
+                        </div>
+                        <div class="stat-card danger">
+                            <div class="stat-label">THREATS BLOCKED</div>
+                            <div class="stat-value pulse-text" id="total-alerts">0</div>
+                            <div class="stat-sub">Last 24 hours</div>
+                        </div>
+                        <div class="stat-card warning">
+                            <div class="stat-label">AVG RISK SCORE</div>
+                            <div class="stat-value" id="avg-risk-score">0.0</div>
+                            <div class="stat-progress"><div class="progress-fill" id="score-fill"></div></div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-label">UNIQUE NODES</div>
+                            <div class="stat-value" id="unique-ips">0</div>
+                            <div class="stat-sub">Scanning network...</div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="main-feed-panel">
+                            <div class="panel-header">
+                                <h3>Live Threat Intelligence</h3>
+                                <div class="feed-controls">
+                                    <span class="pulse-dot"></span>
+                                    <span>LIVE FEED</span>
+                                </div>
+                            </div>
+                            <div class="alerts-feed-wrapper" id="alerts-feed-parent">
+                                <div class="alerts-container" id="alerts-feed">
+                                    <div class="no-alerts">Initializing global threat monitoring...</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="intelligence-column">
+                            <div class="intel-card">
+                                <h3>Geographical Origin</h3>
+                                <div class="intel-content" id="countries-list">
+                                    <div class="no-data">Scanning for origin entities...</div>
+                                </div>
+                            </div>
+                            <div class="intel-card">
+                                <h3>Engine Integrity</h3>
+                                <div class="health-stack">
+                                    <div class="health-item">
+                                        <div class="health-label">Latent Delay</div>
+                                        <div class="health-bar"><div class="fill" style="width: 2%"></div></div>
+                                        <div class="health-value">0.42ms</div>
+                                    </div>
+                                    <div class="health-item">
+                                        <div class="health-label">Active Ruleset</div>
+                                        <div class="health-bar"><div class="fill" style="width: 100%"></div></div>
+                                        <div class="health-value">Synced</div>
+                                    </div>
+                                    <div class="health-item">
+                                        <div class="health-label">API Throughput</div>
+                                        <div class="health-bar glow"><div class="fill" style="width: 85%"></div></div>
+                                        <div class="health-value">Optimum</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Simulator Tab -->
+                <section id="simulator" class="tab-content">
+                    <div class="simulator-layout">
+                        <div class="sim-card craft">
+                            <div class="sim-header">
+                                <h3>Payload Simulator</h3>
+                                <p>Test against existing security signatures</p>
+                            </div>
+                            <form id="sim-form">
+                                <div class="input-stack">
+                                    <label>Action Method</label>
+                                    <select id="sim-method">
+                                        <option value="GET">GET REQUEST</option>
+                                        <option value="POST" selected>POST PAYLOAD</option>
+                                    </select>
+                                </div>
+                                <div class="input-stack">
+                                    <label>Simulation Body (JSON)</label>
+                                    <textarea id="sim-payload" placeholder='{ "input": "test payload" }'></textarea>
+                                </div>
+                                <button type="submit" class="sim-launch-btn">EXECUTE ATTACK SIMULATION</button>
+                            </form>
+                        </div>
+                        <div class="sim-card result">
+                            <h3>Detection Result</h3>
+                            <div id="sim-result" class="sim-output-container">
+                                <div class="empty-sim">Ready for payload execution...</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Rules Tab -->
+                <section id="rules" class="tab-content">
+                    <div class="rules-header">
+                        <h2>Firewall Signature Database</h2>
+                        <p>Currently active regex-based detection rules.</p>
+                    </div>
+                    <div class="rules-grid" id="rules-container">
+                        <!-- Rules injected here -->
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
